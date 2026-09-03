@@ -2,24 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="google-site-verification" content="L2xvQClYDFDrxHulv7udvix2vf3BQh--I0KeTqiBvkY" />
-<meta name="google-site-verification" content="L2xvQClYDFDrxHulv7udvix2vf3BQh--I0KeTqiBvkY" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nicholas Caro Photography | Equestrian &amp; Country Sports Photographer UK</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="description" content="Equestrian and country sports photographer covering hunter trials, polo, point-to-point and driven shoots across the UK. Event galleries with prints and digital downloads.">
-<link rel="canonical" href="https://nicholascarophotography.co.uk/">
-<meta property="og:type"        content="website">
-<meta property="og:url"         content="https://nicholascarophotography.co.uk/">
-<meta property="og:title"       content="Nicholas Caro Photography">
-<meta property="og:description" content="Equestrian and country sports photographer covering hunter trials, polo, point-to-point and driven shoots across the UK.">
-<meta property="og:image"       content="https://nicholascarophotography.co.uk/images/og-card.jpg">
-<meta property="og:locale"      content="en_GB">
-<meta name="twitter:card"        content="summary_large_image">
-<meta name="twitter:title"       content="Nicholas Caro Photography">
-<meta name="twitter:description" content="Equestrian and country sports photographer covering hunter trials, polo, point-to-point and driven shoots across the UK.">
-<meta name="twitter:image"       content="https://nicholascarophotography.co.uk/images/og-card.jpg">
+<title>Nicholas Caro Photography — Coming Soon</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -112,9 +96,6 @@
   /* ── HEADER ── */
   header {
     padding: 36px 52px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
   }
 
   .logo {
@@ -153,7 +134,6 @@
     text-transform: uppercase;
     color: var(--pale-sky);
     line-height: 1;
-    text-align: center;
   }
 
   /* ── MAIN CONTENT ── */
@@ -426,25 +406,6 @@
     .discipline-strip { flex-wrap: wrap; gap: 10px; }
     .discipline-divider { display: none; }
   }
-
-  /* ── NAV ── */
-  nav {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-  }
-  nav a {
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(240,235,225,0.50);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  nav a:hover { color: var(--birch); }
-  nav a.active { color: var(--pale-sky); border-bottom: 1px solid rgba(200,216,224,0.4); padding-bottom: 2px; }
 </style>
 </head>
 <body>
@@ -472,10 +433,7 @@
         <span class="logo-sub">Photography</span>
       </div>
     </a>
-  <nav>
-      <a href="about.html">About</a>
-      <a href="mailto:Nicholas@caro.me.uk">Contact</a>
-    </nav>    </header>
+  </header>
 
   <!-- MAIN -->
   <main>
@@ -502,29 +460,22 @@
       its stride, a covey rising at first light. This site is no different.</p>
       <p>Nicholas Caro Photography is being carefully prepared — a portfolio of equestrian,
       country sports and action work, with galleries from recent events available to browse
-      and purchase. Leave your email below and you'll be the first to know when I am open for the 2026-2027 season.</p>
+      and purchase. In the meantime, get in touch directly.</p>
     </div>
 
-    <!-- Notify form -->
-    <label class="notify-label" for="notify-email">Notify me when the site launches</label>
-    <div class="notify-row" id="notify-row">
-      <input class="notify-input" id="notify-email" type="email"
-             placeholder="your@email.com"
-             onkeydown="if(event.key==='Enter')submitNotify()">
-      <button class="notify-btn" onclick="submitNotify()">Notify Me</button>
-    </div>
-    <p class="notify-confirm" id="notify-confirm">
-      Thank you — you'll hear from us when we're ready.
-    </p>
-    <p class="notify-sub">No marketing. One email, when the site is live. Nothing more.</p>
+    <!-- Contact section -->
+<div class="notify-row" id="contact-row">
+  <a href="mailto:contact@caro.me.uk" class="notify-btn">Get in Touch</a>
+</div>
+<p class="notify-sub">contact@caro.me.uk</p>
 
   </main>
 
   <!-- FOOTER -->
   <footer>
     <span class="footer-copy">© 2026 Nicholas Caro Photography. All rights reserved.</span>
-    <a href="mailto:Nicholas@caro.me.uk" class="footer-contact">
-      Nicholas@caro.me.uk
+    <a href="mailto:contact@caro.me.uk" class="footer-contact">
+      contact@caro.me.uk
     </a>
   </footer>
 
@@ -551,6 +502,10 @@
 </div>
 
 <script>
+const GITHUB_TOKEN = 'PASTE_YOUR_TOKEN_HERE';
+const GITHUB_REPO  = 'Banditducman/nicholascarophotography.co.uk';
+const FILE_PATH    = 'NCPhoto contact requests.txt';
+
 async function submitNotify() {
   const input = document.getElementById('notify-email');
   const email = input.value.trim();
@@ -567,13 +522,34 @@ async function submitNotify() {
   btn.disabled = true;
 
   try {
-    const res = await fetch('https://pat.nicholasacaro.workers.dev/notify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email })
-    });
+    const apiBase = `https://api.github.com/repos/${GITHUB_REPO}/contents/${encodeURIComponent(FILE_PATH)}`;
+    const headers = {
+      'Authorization': `token ${GITHUB_TOKEN}`,
+      'Accept': 'application/vnd.github.v3+json',
+      'Content-Type': 'application/json'
+    };
 
-    if (!res.ok) throw new Error('Worker error: ' + res.status);
+    // Fetch existing file (to get SHA and current content)
+    let existingContent = '';
+    let sha = undefined;
+    const getRes = await fetch(apiBase, { headers });
+    if (getRes.ok) {
+      const data = await getRes.json();
+      existingContent = atob(data.content.replace(/\n/g, ''));
+      sha = data.sha;
+    }
+
+    // Append new entry with timestamp
+    const timestamp = new Date().toISOString();
+    const newContent = existingContent + `${email} — ${timestamp}\n`;
+    const encoded = btoa(unescape(encodeURIComponent(newContent)));
+
+    const body = { message: `Add contact request: ${email}`, content: encoded };
+    if (sha) body.sha = sha;
+
+    const putRes = await fetch(apiBase, { method: 'PUT', headers, body: JSON.stringify(body) });
+
+    if (!putRes.ok) throw new Error(`GitHub API error: ${putRes.status}`);
 
     document.getElementById('notify-row').style.display = 'none';
     document.getElementById('notify-confirm').classList.add('visible');
@@ -587,32 +563,6 @@ async function submitNotify() {
 }
 </script>
 
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Nicholas Caro Photography",
-  "url": "https://nicholascarophotography.co.uk",
-  "email": "hello@nicholascarophotography.co.uk",
-  "description": "Professional equestrian, country sports and action photographer covering hunter trials, polo, point-to-point, driven shoots and field sports across the UK.",
-  "image": "https://nicholascarophotography.co.uk/images/og-card.jpg",
-  "priceRange": "££",
-  "areaServed": {
-    "@type": "Country",
-    "name": "United Kingdom"
-  },
-  "knowsAbout": [
-    "Equestrian Photography",
-    "Hunter Trials",
-    "Polo Photography",
-    "Point-to-Point Photography",
-    "Driven Shoot Photography",
-    "Field Sports Photography",
-    "Action Photography"
-  ],
-  "sameAs": []
-}
-</script>
 </body>
 </html>
+
