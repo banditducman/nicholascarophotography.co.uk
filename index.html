@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="google-site-verification" content="L2xvQClYDFDrxHulv7udvix2vf3BQh--I0KeTqiBvkY" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nicholas Caro Photography — Coming Soon</title>
+<meta name="description" content="Equestrian and country sports photographer covering hunter trials, polo, point-to-point and driven shoots across the UK. Event galleries with prints and digital downloads.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -95,6 +97,9 @@
 
   /* ── HEADER ── */
   header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     padding: 36px 52px;
   }
 
@@ -406,6 +411,23 @@
     .discipline-strip { flex-wrap: wrap; gap: 10px; }
     .discipline-divider { display: none; }
   }
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  nav a {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(240,235,225,0.50);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--birch); }
 </style>
 </head>
 <body>
@@ -433,6 +455,9 @@
         <span class="logo-sub">Photography</span>
       </div>
     </a>
+    <nav>
+      <a href="about.html">About</a>
+    </nav>
   </header>
 
   <!-- MAIN -->
@@ -500,68 +525,6 @@
 <div class="growth-bar-wrap" aria-hidden="true">
   <div class="growth-bar"></div>
 </div>
-
-<script>
-const GITHUB_TOKEN = 'PASTE_YOUR_TOKEN_HERE';
-const GITHUB_REPO  = 'Banditducman/nicholascarophotography.co.uk';
-const FILE_PATH    = 'NCPhoto contact requests.txt';
-
-async function submitNotify() {
-  const input = document.getElementById('notify-email');
-  const email = input.value.trim();
-  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  if (!re.test(email)) {
-    input.style.borderColor = 'rgba(192,57,43,0.6)';
-    input.focus();
-    return;
-  }
-
-  const btn = document.querySelector('.notify-btn');
-  btn.textContent = 'Saving…';
-  btn.disabled = true;
-
-  try {
-    const apiBase = `https://api.github.com/repos/${GITHUB_REPO}/contents/${encodeURIComponent(FILE_PATH)}`;
-    const headers = {
-      'Authorization': `token ${GITHUB_TOKEN}`,
-      'Accept': 'application/vnd.github.v3+json',
-      'Content-Type': 'application/json'
-    };
-
-    // Fetch existing file (to get SHA and current content)
-    let existingContent = '';
-    let sha = undefined;
-    const getRes = await fetch(apiBase, { headers });
-    if (getRes.ok) {
-      const data = await getRes.json();
-      existingContent = atob(data.content.replace(/\n/g, ''));
-      sha = data.sha;
-    }
-
-    // Append new entry with timestamp
-    const timestamp = new Date().toISOString();
-    const newContent = existingContent + `${email} — ${timestamp}\n`;
-    const encoded = btoa(unescape(encodeURIComponent(newContent)));
-
-    const body = { message: `Add contact request: ${email}`, content: encoded };
-    if (sha) body.sha = sha;
-
-    const putRes = await fetch(apiBase, { method: 'PUT', headers, body: JSON.stringify(body) });
-
-    if (!putRes.ok) throw new Error(`GitHub API error: ${putRes.status}`);
-
-    document.getElementById('notify-row').style.display = 'none';
-    document.getElementById('notify-confirm').classList.add('visible');
-  } catch (err) {
-    console.error(err);
-    btn.textContent = 'Notify Me';
-    btn.disabled = false;
-    input.style.borderColor = 'rgba(192,57,43,0.6)';
-    alert('Sorry, something went wrong. Please try again.');
-  }
-}
-</script>
 
 </body>
 </html>
